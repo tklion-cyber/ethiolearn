@@ -109,7 +109,7 @@ export default function App() {
         else if(stage==="account"){if(!email.includes("@")||password.length<8){setNotice("Enter a valid email and a password with at least 8 characters.");return;}setNotice("");setStage("verify");}
         else if(stage==="verify")setNotice("Please use the email verification link in the real release. The demo button above simulates verification.");
         else if(stage==="pathway")setStage("field");
-        else if(stage==="field")setStage(pathway==="High School Preparatory"?"courses":"year");
+        else if(stage==="field")setStage("year");
         else if(stage==="year")setStage("courses");
         else if(stage==="courses"){if(!selectedCourses.length){setNotice("Select at least one course to continue.");return;}setStage("app");}
       }}><Text style={styles.darkButtonText}>{stage==="courses"?"Finish setup":stage==="verify"?"Continue after verification": "Continue"}  ↗</Text></Pressable></View>
