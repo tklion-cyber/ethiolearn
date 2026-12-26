@@ -40,7 +40,7 @@ function Wordmark({ footer = false }: { footer?: boolean }) {
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="top">
       <header className="site-header">
         <Wordmark />
         <nav className="main-nav" aria-label="Main navigation">
@@ -225,7 +225,7 @@ export default function HomePage() {
           <div className="footer-column"><b>FOR THE COMMUNITY</b><a href="#students">Students</a><a href="#teachers">Teachers</a><a href="#guardians">Parents & guardians</a><a href="#administrators">Administrators</a></div>
           <div className="footer-column"><b>GET STARTED</b><a href="/demo">Explore demo</a><a href="#getting-started">Student onboarding</a><a href="#trust">Privacy & safety</a></div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} ETHIOLEARN. ALL RIGHTS RESERVED.</span><span>MADE FOR CURIOUS MINDS, EVERYWHERE.</span><a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>BACK TO TOP ↑</a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} ETHIOLEARN. ALL RIGHTS RESERVED.</span><span>MADE FOR CURIOUS MINDS, EVERYWHERE.</span><a href="#top">BACK TO TOP ↑</a></div>
       </footer>
     </main>
   );
