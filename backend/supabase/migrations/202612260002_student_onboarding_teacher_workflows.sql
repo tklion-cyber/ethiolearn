@@ -160,10 +160,17 @@ with check (public.has_role('administrator'));
 
 -- A teacher may submit resources only after an administrator has approved
 -- the teacher account and assigned that teacher to the matching course.
+alter table public.learning_resources
+  add column if not exists course_id uuid references public.course_catalog(id) on delete set null;
+
+create index if not exists learning_resources_course_idx
+  on public.learning_resources(course_id);
+
 create policy "approved_teachers_submit_resources"
 on public.learning_resources for insert to authenticated
 with check (
   created_by = (select auth.uid())
+  and public.has_role('teacher')
   and provenance = 'teacher'
   and approval_status in ('draft', 'pending')
   and exists (
@@ -173,9 +180,12 @@ with check (
   and exists (
     select 1 from public.teacher_course_assignments a
     where a.teacher_user_id = (select auth.uid())
-      and a.course_id in (
-        select c.id from public.course_catalog c where c.subject_id = learning_resources.subject_id
-      )
+      and a.course_id = learning_resources.course_id
+  )
+  and exists (
+    select 1 from public.course_catalog c
+    where c.id = learning_resources.course_id
+      and c.subject_id = learning_resources.subject_id
   )
 );
 create policy "resource_owner_update_unpublished"
@@ -205,7 +215,10 @@ using (bucket_id = 'private-teaching-files'
 create policy "teacher_files_insert_own"
 on storage.objects for insert to authenticated
 with check (bucket_id = 'private-teaching-files'
-  and (storage.foldername(name))[1] = (select auth.uid())::text);
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and public.has_role('teacher')
+  and exists (select 1 from public.teacher_access_requests r
+    where r.user_id = (select auth.uid()) and r.status = 'approved'));
 create policy "teacher_files_update_own"
 on storage.objects for update to authenticated
 using (bucket_id = 'private-teaching-files'
