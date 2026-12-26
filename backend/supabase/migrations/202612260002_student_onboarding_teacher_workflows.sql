@@ -174,7 +174,7 @@ with check (
     select 1 from public.teacher_course_assignments a
     where a.teacher_user_id = (select auth.uid())
       and a.course_id in (
-        select c.id from public.course_catalog c where c.subject_id = subject_id
+        select c.id from public.course_catalog c where c.subject_id = learning_resources.subject_id
       )
   )
 );
