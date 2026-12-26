@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ETHIOLEARN — Learn with clarity",
+  title: "ETHIOLEARN — A new learning landscape",
   description:
-    "A connected Ethiopian learning academy and AI-powered study workspace."
+    "Explore the ETHIOLEARN public preview: a connected Ethiopian learning academy and AI study workspace."
 };
 
 export default function RootLayout({
