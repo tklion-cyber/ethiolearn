@@ -1,152 +1,141 @@
-const features = [
-  {
-    number: "01",
-    title: "Learn with structure",
-    description:
-      "Explore learning paths organized around education levels, subjects, courses, units, and lessons."
-  },
-  {
-    number: "02",
-    title: "Study with your own materials",
-    description:
-      "Turn class notes and documents into revision notes, flashcards, practice questions, and mock exams."
-  },
-  {
-    number: "03",
-    title: "See your progress",
-    description:
-      "Understand what you have mastered, what needs attention, and where to focus next."
-  }
+const stats = [
+  { value: "01", label: "Learn with direction" },
+  { value: "02", label: "Study with intelligence" },
+  { value: "03", label: "Grow with insight" }
 ];
 
 const pathways = [
-  { title: "Primary", detail: "Build strong foundations", icon: "✳" },
-  { title: "Secondary", detail: "Grow skills and confidence", icon: "◈" },
-  { title: "University", detail: "Go deeper in your field", icon: "⌘" }
+  { number: "01", title: "Primary", note: "Build strong foundations", tone: "sage" },
+  { number: "02", title: "Secondary", note: "Explore, practice, progress", tone: "blue" },
+  { number: "03", title: "University", note: "Go deeper in your field", tone: "sand" }
 ];
 
 export default function HomePage() {
   return (
     <main>
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="ETHIOLEARN home">
-          <span className="brand-mark">E</span>
-          <span>ETHIO<span className="brand-light">LEARN</span></span>
+      <header className="site-header">
+        <a className="wordmark" href="#" aria-label="ETHIOLEARN home">
+          <span className="wordmark-symbol">e<span>.</span></span>
+          <span className="wordmark-name">ETHIO<span>LEARN</span></span>
         </a>
-        <nav className="nav-links" aria-label="Main navigation">
+        <nav className="main-nav" aria-label="Main navigation">
           <a href="#academy">Academy</a>
           <a href="#study-lab">AI Study Lab</a>
-          <a href="#pathways">Learning paths</a>
+          <a href="#approach">Our approach</a>
         </nav>
-        <a className="nav-cta" href="#get-started">Explore platform <span>↗</span></a>
+        <a className="header-action" href="#get-started">Get to know us <span>↗</span></a>
       </header>
 
-      <section className="hero">
+      <section className="hero-2027">
+        <div className="hero-grain" />
         <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse" /> A NEW WAY TO LEARN</div>
-          <h1>Your learning.<br /><em>Without limits.</em></h1>
-          <p className="hero-description">
-            One place to learn, understand, and move forward. Discover structured
-            education and an AI study companion built for the Ethiopian learning journey.
-          </p>
-          <div className="hero-actions">
-            <a className="button-primary" href="#get-started">Discover ETHIOLEARN <span>↗</span></a>
-            <a className="button-quiet" href="#academy">Explore the academy <span>↓</span></a>
+          <div className="eyebrow"><span className="eyebrow-line" /> A NEW LEARNING LANDSCAPE <span className="eyebrow-index">EST. 2027</span></div>
+          <h1>Make room<br />for <em>what’s next.</em></h1>
+          <p className="hero-lede">A more connected way to learn. Explore your curriculum, understand your materials, and build the confidence to go further.</p>
+          <div className="hero-cta-row">
+            <a className="button-solid" href="#academy">Explore the platform <span>↗</span></a>
+            <a className="text-link" href="#study-lab">Meet your AI study partner <span>↓</span></a>
           </div>
-          <div className="hero-proof">
-            <div className="proof-icon">✦</div>
-            <div><strong>One connected learning space</strong><small>Academy · AI Study Lab · Insights</small></div>
+          <div className="hero-footnote"><span className="footnote-star">✳</span><span>DESIGNED FOR EVERY STAGE OF THE ETHIOPIAN LEARNING JOURNEY</span></div>
+        </div>
+
+        <div className="hero-art" aria-label="Abstract preview of the ETHIOLEARN learning workspace">
+          <div className="art-index">FIG. 01 <span>LEARNING, REIMAGINED</span></div>
+          <div className="art-halo halo-a" />
+          <div className="art-halo halo-b" />
+          <div className="orbit orbit-a" /><div className="orbit orbit-b" />
+          <div className="orbit-dot" />
+          <div className="study-window">
+            <div className="window-top"><span className="window-brand"><i /> ETHIOLEARN / STUDY SPACE</span><span className="window-status">YOUR SPACE</span></div>
+            <div className="window-content">
+              <div className="window-kicker">TODAY’S FOCUS <span>↗</span></div>
+              <div className="window-title">Understand<br /><em>the bigger picture.</em></div>
+              <div className="window-rule" />
+              <div className="window-bottom"><span><b>01</b> / LEARN</span><span><b>02</b> / PRACTICE</span><span><b>03</b> / GROW</span></div>
+            </div>
           </div>
+          <div className="floating-chip chip-top"><span className="chip-icon">✳</span><span><b>AI Study Lab</b><small>Your materials, understood</small></span></div>
+          <div className="floating-chip chip-bottom"><span className="chip-icon chip-check">↗</span><span><b>Keep moving forward</b><small>Progress that makes sense</small></span></div>
+          <div className="art-caption">A CONNECTED WORLD OF LEARNING <span>↗</span></div>
         </div>
+        <div className="hero-side-label">ETHIOPIA · LEARNING FOR WHAT’S NEXT</div>
+      </section>
 
-        <div className="hero-visual" aria-label="Illustration of the ETHIOLEARN learning workspace">
-          <div className="visual-orbit orbit-one" />
-          <div className="visual-orbit orbit-two" />
-          <div className="visual-glow" />
-          <div className="floating-note note-top"><span className="note-icon">✧</span><span><b>Learn smarter</b><small>Personalized study flow</small></span></div>
-          <div className="learning-card">
-            <div className="card-topline"><span>YOUR LEARNING SPACE</span><span className="live-dot">● LIVE CONCEPT</span></div>
-            <div className="learning-glyph"><div className="glyph-book">▱</div><div className="glyph-spark">✳</div></div>
-            <div className="learning-card-title">A clearer path<br />to understanding.</div>
-            <div className="mini-progress"><span /></div>
-            <div className="card-bottom"><span>ACADEMY + AI</span><span>01 / 03</span></div>
+      <section className="ticker" aria-label="Platform principles">
+        <div>CURIOUS MINDS <span>✳</span> CLEARER LEARNING <span>✳</span> REAL PROGRESS <span>✳</span> MORE POSSIBILITIES <span>✳</span> CURIOUS MINDS <span>✳</span> CLEARER LEARNING <span>✳</span></div>
+      </section>
+
+      <section className="intro section-wrap" id="approach">
+        <div className="section-label"><span>01</span> / THE ETHIOLEARN IDEA</div>
+        <div className="intro-layout">
+          <h2>Learning should feel<br />like <em>opening a door.</em></h2>
+          <div className="intro-aside"><p>Not another collection of disconnected tools. One thoughtful environment where lessons, study materials, AI support, and progress work together.</p><span className="aside-mark">E / 01</span></div>
+        </div>
+        <div className="principle-grid">
+          {stats.map((item) => <div className="principle" key={item.value}><span>{item.value}</span><b>{item.label}</b><i>↗</i></div>)}
+        </div>
+      </section>
+
+      <section className="academy-feature" id="academy">
+        <div className="academy-visual">
+          <div className="visual-topline"><span>01 — HOMESCHOOL ACADEMY</span><span>STRUCTURE / DISCOVERY</span></div>
+          <div className="academy-graphic">
+            <div className="book-shape book-back" /><div className="book-shape book-front"><span>THE<br />NEXT<br /><i>CHAPTER</i></span><small>LEARNING COLLECTION / 001</small></div>
+            <div className="graphic-stamp">LEARN<br />AT YOUR<br />OWN PACE</div>
+            <div className="graphic-orbit" />
           </div>
-          <div className="floating-note note-bottom"><span className="note-icon green">✓</span><span><b>Keep your momentum</b><small>Every step counts</small></span></div>
-          <div className="visual-caption">BUILT AROUND THE WAY YOU LEARN</div>
+          <div className="visual-bottomline"><span>CURRICULUM-LED LEARNING</span><span>FIG. 02</span></div>
         </div>
-        <div className="hero-index">01 <span>/</span> 04</div>
-      </section>
-
-      <section className="trust-strip">
-        <span>ONE PLATFORM</span><i /> <span>EVERY LEARNING STAGE</span><i /> <span>YOUR MATERIALS, YOUR PROGRESS</span><i /> <span>MADE FOR LEARNING IN ETHIOPIA</span>
-      </section>
-
-      <section className="section intro-section" id="academy">
-        <div className="section-kicker">01 / THE ECOSYSTEM</div>
-        <div className="intro-grid">
-          <h2>Two powerful spaces.<br /><em>One learning journey.</em></h2>
-          <p>Move naturally between structured lessons and focused study. What you learn in the Academy can become the starting point for deeper practice in the Study Lab.</p>
-        </div>
-        <div className="module-grid">
-          <article className="module-card academy-card">
-            <div className="module-meta"><span>01 — STRUCTURED LEARNING</span><span className="module-arrow">↗</span></div>
-            <div className="module-symbol academy-symbol"><span>▤</span><i>✦</i></div>
-            <h3>Homeschool<br /><em>Academy</em></h3>
-            <p>Curriculum, courses, lessons, learning resources, and assessments organized in one clear place.</p>
-            <a href="#pathways">Explore the Academy <span>→</span></a>
-          </article>
-          <article className="module-card lab-card" id="study-lab">
-            <div className="module-meta"><span>02 — INTELLIGENT STUDY</span><span className="module-arrow">↗</span></div>
-            <div className="module-symbol lab-symbol"><span>✳</span><i>⌁</i></div>
-            <h3>AI Study<br /><em>Lab</em></h3>
-            <p>Transform your notes and documents into useful study tools, with explanations grounded in your materials.</p>
-            <a href="#get-started">Discover the Study Lab <span>→</span></a>
-          </article>
+        <div className="feature-copy">
+          <div className="section-label"><span>01</span> / HOMESCHOOL ACADEMY</div>
+          <h2>A path that<br /><em>makes sense.</em></h2>
+          <p>From primary foundations to university study, find your subjects, lessons, resources, and assessments in one organized learning space.</p>
+          <ul className="feature-points"><li>Curriculum-led learning paths</li><li>Digital library and video lessons</li><li>Assignments, assessments, and progress</li><li>Teacher and parent connections</li></ul>
+          <a className="underlined-link" href="#pathways">Explore learning paths <span>↗</span></a>
         </div>
       </section>
 
-      <section className="feature-section">
-        <div className="section feature-heading">
-          <div><div className="section-kicker">02 / A BETTER STUDY RHYTHM</div><h2>Make every study<br /><em>session count.</em></h2></div>
-          <p>Less time searching for what to do next. More time understanding, practicing, and building confidence.</p>
+      <section className="lab-feature" id="study-lab">
+        <div className="feature-copy lab-copy">
+          <div className="section-label"><span>02</span> / AI STUDY LAB</div>
+          <h2>Your notes.<br />A new <em>perspective.</em></h2>
+          <p>Bring your PDFs, class notes, and learning materials. Turn them into a personal study system that helps you understand, remember, and practice.</p>
+          <ul className="feature-points"><li>Smart notes and clear summaries</li><li>Flashcards and practice questions</li><li>Mock exams and revision plans</li><li>Source-aware AI explanations</li></ul>
+          <a className="underlined-link" href="#get-started">Discover the Study Lab <span>↗</span></a>
         </div>
-        <div className="feature-list">
-          {features.map((feature) => (
-            <article className="feature-row" key={feature.number}>
-              <span className="feature-number">{feature.number}</span>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-              <span className="feature-plus">↗</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section pathways-section" id="pathways">
-        <div className="section-kicker">03 / YOUR NEXT CHAPTER</div>
-        <div className="pathways-heading"><h2>Wherever you are,<br /><em>keep moving.</em></h2><p>Learning experiences designed to grow with you—from early foundations to advanced study.</p></div>
-        <div className="pathway-grid">
-          {pathways.map((pathway, index) => (
-            <article className="pathway-card" key={pathway.title}>
-              <div className="pathway-top"><span>0{index + 1}</span><span>{pathway.icon}</span></div>
-              <h3>{pathway.title}</h3><p>{pathway.detail}</p><span className="pathway-line" />
-            </article>
-          ))}
+        <div className="lab-visual">
+          <div className="lab-orb orb-one" /><div className="lab-orb orb-two" />
+          <div className="lab-panel">
+            <div className="lab-panel-head"><span>✳ YOUR AI STUDY SPACE</span><span className="panel-dot">● READY</span></div>
+            <div className="upload-tile"><span className="file-icon">PDF</span><span><b>Biology · Chapter 04</b><small>Uploaded learning material · 18 pages</small></span><span className="file-check">✓</span></div>
+            <div className="generated-label">BUILD A STUDY SET <span>✧</span></div>
+            <div className="tool-grid"><div><i>≋</i><b>Study notes</b><small>Clear explanations</small></div><div><i>▤</i><b>Flashcards</b><small>Remember more</small></div><div><i>⌁</i><b>Practice quiz</b><small>Test your knowledge</small></div><div><i>✳</i><b>AI tutor</b><small>Ask and explore</small></div></div>
+            <div className="panel-foot"><span>GROUNDED IN YOUR MATERIAL</span><span>01 / 04</span></div>
+          </div>
+          <div className="lab-note">YOUR MATERIAL<br />BECOMES YOUR<br /><em>ADVANTAGE.</em></div>
         </div>
       </section>
 
-      <section className="closing-section" id="get-started">
-        <div className="closing-orb" />
-        <div className="section-kicker">04 / THE JOURNEY STARTS HERE</div>
-        <h2>Curiosity is a<br /><em>powerful beginning.</em></h2>
-        <p>ETHIOLEARN brings your learning world together. Explore what is possible.</p>
-        <a className="button-light" href="mailto:hello@ethiolearn.com?subject=ETHIOLEARN%20Early%20Access">Request early access <span>↗</span></a>
-        <div className="closing-wordmark">ETHIOLEARN<span>®</span></div>
+      <section className="pathways section-wrap" id="pathways">
+        <div className="section-label"><span>03</span> / LEARNING THAT GROWS WITH YOU</div>
+        <div className="pathways-head"><h2>One beginning.<br /><em>Many directions.</em></h2><p>Different stages. Different ambitions. A learning environment designed to meet you where you are.</p></div>
+        <div className="pathway-cards">
+          {pathways.map((path, index) => <article className={`path-card ${path.tone}`} key={path.number}><div className="path-top"><span>{path.number} / 03</span><span>↗</span></div><div className="path-symbol">{index === 0 ? "✳" : index === 1 ? "◌" : "⌘"}</div><h3>{path.title}</h3><p>{path.note}</p><div className="path-line" /></article>)}
+        </div>
       </section>
 
-      <footer className="footer">
-        <a className="brand footer-brand" href="#"><span className="brand-mark">E</span><span>ETHIO<span className="brand-light">LEARN</span></span></a>
-        <span>Learning grows when opportunity is shared.</span>
+      <section className="closing" id="get-started">
+        <div className="closing-ring ring-one" /><div className="closing-ring ring-two" />
+        <div className="section-label"><span>04</span> / YOUR NEXT CHAPTER</div>
+        <h2>There’s more<br />to <em>understand.</em></h2>
+        <p>Bring your curiosity. We’ll help you find the next step.</p>
+        <a className="button-light" href="mailto:hello@ethiolearn.com?subject=ETHIOLEARN%20Early%20Access">Be part of the beginning <span>↗</span></a>
+        <div className="closing-signature">ETHIOLEARN <span>LEARN / EXPLORE / BECOME</span></div>
+      </section>
+
+      <footer className="site-footer">
+        <a className="wordmark footer-wordmark" href="#"><span className="wordmark-symbol">e<span>.</span></span><span className="wordmark-name">ETHIO<span>LEARN</span></span></a>
+        <span>Made for curious minds, everywhere.</span>
         <span>© {new Date().getFullYear()} ETHIOLEARN</span>
       </footer>
     </main>
