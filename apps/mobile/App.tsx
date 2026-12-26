@@ -64,7 +64,7 @@ export default function App() {
     </View>
     <SectionTitle eyebrow="YOUR NEXT STEPS" heading="A little progress adds up." note="Your suggested actions for today." />
     <View style={styles.panel}>
-      <View style={styles.progressTrack}><View style={[styles.progressFill,{width:(completed.length/tasks.length*100)+"%"}]}/></View>
+      <View style={styles.progressTrack}><View style={[styles.progressFill,{width:`${(completed.length/tasks.length*100)}%`}]}/></View>
       <Text style={styles.progressLabel}>{completed.length} OF {tasks.length} COMPLETED</Text>
       {tasks.map(task => <Pressable key={task} style={styles.task} onPress={() => toggleTask(task)}><View style={[styles.check,completed.includes(task)&&styles.checked]}>{completed.includes(task)?<Text style={styles.checkGlyph}>✓</Text>:null}</View><Text style={[styles.taskText,completed.includes(task)&&styles.taskDone]}>{task}</Text></Pressable>)}
     </View>
