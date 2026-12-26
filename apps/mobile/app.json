@@ -15,9 +15,6 @@
       "adaptiveIcon": {
         "backgroundColor": "#102D3D"
       }
-    },
-    "plugins": [
-      "expo-status-bar"
-    ]
+    }
   }
 }
