@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   android-apk:
-    name: Build installable Android APK
+    name: Build standalone Android APK with bundled JavaScript
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -45,24 +45,39 @@ jobs:
         working-directory: apps/mobile
         run: CI=1 npx expo prebuild --platform android --no-install
 
-      - name: Inspect generated Android Gradle configuration
-        working-directory: apps/mobile/android
+      # React Native normally skips bundling JS for the debuggable "debug"
+      # variant. That produces an APK which requires Metro and fails on a
+      # phone when Metro is not running. Force the debug variant to bundle JS.
+      - name: Configure standalone JavaScript bundle
+        working-directory: apps/mobile/android/app
         run: |
-          echo '--- apps/mobile/android/app/build.gradle (first 45 lines) ---'
-          nl -ba app/build.gradle | sed -n '1,45p'
-          echo '--- Gradle properties ---'
-          cat gradle.properties || true
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("build.gradle")
+          source = path.read_text()
+          marker = "react {"
+          if marker not in source:
+              raise SystemExit("Could not find React Native Gradle react { } configuration")
+          if "debuggableVariants = []" not in source:
+              source = source.replace(marker, marker + "\n    debuggableVariants = []", 1)
+          path.write_text(source)
+          print("Configured debug variant to embed index.android.bundle")
+          PY
 
-      - name: Build debug APK
+      - name: Build standalone debug APK
         working-directory: apps/mobile/android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -l "$APK" | grep -E 'assets/index.android.bundle|assets/index.android.bundle.hbc'
+          echo "APK contains the embedded React Native JavaScript bundle."
 
-      - name: Upload installable APK
+      - name: Upload standalone APK
         uses: actions/upload-artifact@v4
         with:
-          name: ethiolearn-android-debug-apk
+          name: ethiolearn-android-standalone-apk
           path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
