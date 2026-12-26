@@ -23,7 +23,7 @@ export default function HomePage() {
           <a href="#study-lab">AI Study Lab</a>
           <a href="#approach">Our approach</a>
         </nav>
-        <a className="header-action" href="#get-started">Get to know us <span>↗</span></a>
+        <a className="header-action" href="/demo">Explore demo <span>↗</span></a>
       </header>
 
       <section className="hero-2027">
@@ -33,7 +33,7 @@ export default function HomePage() {
           <h1>Make room<br />for <em>what’s next.</em></h1>
           <p className="hero-lede">A more connected way to learn. Explore your curriculum, understand your materials, and build the confidence to go further.</p>
           <div className="hero-cta-row">
-            <a className="button-solid" href="#academy">Explore the platform <span>↗</span></a>
+            <a className="button-solid" href="/demo">Explore the platform <span>↗</span></a>
             <a className="text-link" href="#study-lab">Meet your AI study partner <span>↓</span></a>
           </div>
           <div className="hero-footnote"><span className="footnote-star">✳</span><span>DESIGNED FOR EVERY STAGE OF THE ETHIOPIAN LEARNING JOURNEY</span></div>
@@ -129,7 +129,7 @@ export default function HomePage() {
         <div className="section-label"><span>04</span> / YOUR NEXT CHAPTER</div>
         <h2>There’s more<br />to <em>understand.</em></h2>
         <p>Bring your curiosity. We’ll help you find the next step.</p>
-        <a className="button-light" href="mailto:hello@ethiolearn.com?subject=ETHIOLEARN%20Early%20Access">Be part of the beginning <span>↗</span></a>
+        <a className="button-light" href="/demo">Explore the interactive demo <span>↗</span></a>
         <div className="closing-signature">ETHIOLEARN <span>LEARN / EXPLORE / BECOME</span></div>
       </section>
 
