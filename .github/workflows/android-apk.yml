@@ -45,11 +45,19 @@ jobs:
         working-directory: apps/mobile
         run: CI=1 npx expo prebuild --platform android --no-install
 
+      - name: Inspect generated Android Gradle configuration
+        working-directory: apps/mobile/android
+        run: |
+          echo '--- apps/mobile/android/app/build.gradle (first 45 lines) ---'
+          nl -ba app/build.gradle | sed -n '1,45p'
+          echo '--- Gradle properties ---'
+          cat gradle.properties || true
+
       - name: Build debug APK
         working-directory: apps/mobile/android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon --stacktrace assembleDebug
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
