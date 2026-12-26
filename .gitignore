@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.*
+.yarn/*
+
+# Build output
+.next/
+out/
+dist/
+build/
+.expo/
+web-build/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Tests and coverage
+coverage/
+.nyc_output/
+
+# Local databases and caches
+*.sqlite
+*.sqlite3
+*.db
+.cache/
