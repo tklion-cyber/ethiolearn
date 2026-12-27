@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "ETHIOLEARN",
+    "slug": "ethiolearn",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "ethiolearn",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "et.ethiolearn.app"
+    },
+    "android": {
+      "package": "et.ethiolearn.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#101D35"
+      }
+    }
+  }
+}

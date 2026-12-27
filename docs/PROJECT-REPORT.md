@@ -62,6 +62,25 @@ Initial offline scope:
 
 AI generation itself will require connectivity in the first release. Sync conflicts must be visible and handled deliberately rather than silently overwriting learner work.
 
+## 3.5 Student registration and academic onboarding
+
+The student onboarding sequence is:
+1. Enter email address and password.
+2. Verify the email address before activating the account.
+3. Select the education pathway: High School Preparatory, University, or Master's.
+4. Select the field/stream or academic discipline.
+5. Select grade (preparatory) or year and semester (university/master's).
+6. Select the courses currently being studied.
+7. Open the personalized main dashboard with the selected courses and learning tools.
+
+Students should be able to update their academic profile and course selection later without losing learning history. Course catalogs must be configurable by curriculum, institution, program, academic year, and semester rather than hard-coded to one list.
+
+## 3.6 Teacher workspace
+
+Teachers use the same ETHIOLEARN application but receive a role-specific workspace. They can prepare and upload teaching notes, lesson materials, question banks, quizzes/tests, worksheets, presentations, and supplementary resources. Teacher uploads should be organized by class, grade/program, subject, course, unit, and lesson, and can be assigned or published to authorized learners.
+
+The AI workflow for teacher materials must preserve the distinction between teacher-authored content and AI-generated adaptations. Teachers should be able to review generated resources before publishing them to students. Teacher permissions must be scoped to their assigned classes/courses.
+
 ## 4. Users and permissions
 
 | Role | Core capabilities |
