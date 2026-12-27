@@ -1,16 +1,16 @@
 const pathways = [
-  { number: "01", title: "High School Preparatory", note: "Build strong foundations, prepare for exams, and strengthen subject confidence.", tags: "GRADE 11 · GRADE 12", tone: "sage" },
-  { number: "02", title: "University", note: "Organize courses by institution, program, academic year, and semester.", tags: "PROGRAM · YEAR · SEMESTER", tone: "blue" },
-  { number: "03", title: "Master’s", note: "Support advanced study, research reading, critical thinking, and academic writing.", tags: "DISCIPLINE · RESEARCH · COURSEWORK", tone: "sand" }
+  { number: "01", title: "High School Preparatory", note: "Build strong foundations, prepare for exams, and strengthen subject confidence.", tags: "GRADE 11 · GRADE 12", tone: "sage", href: "/exam-preparation#grade-12" },
+  { number: "02", title: "University", note: "Organize courses by institution, program, academic year, and semester.", tags: "PROGRAM · YEAR · SEMESTER", tone: "blue", href: "/demo?tab=academy" },
+  { number: "03", title: "Master’s", note: "Support advanced study, research reading, critical thinking, and academic writing.", tags: "DISCIPLINE · RESEARCH · COURSEWORK", tone: "sand", href: "/demo?tab=academy" }
 ];
 
 const modules = [
-  { number: "01", title: "Homeschool Academy", text: "A structured learning environment with courses, lessons, learning outcomes, and subject pathways.", points: ["Curriculum and course catalog", "Units, chapters, and lesson pages", "Course enrollment and study plans", "Assignments and learning activities"] },
-  { number: "02", title: "AI Study Lab", text: "Transform your own learning materials into useful revision tools, with source-aware explanations.", points: ["Study notes and summaries", "Flashcards and revision sets", "Practice questions and mock exams", "Step-by-step AI tutoring"] },
-  { number: "03", title: "Digital Library", text: "Find and organize educational resources with clear ownership, subject tags, and content status.", points: ["Textbooks and reference materials", "Teacher notes and presentations", "Worksheets and past papers", "Search, filters, and saved resources"] },
-  { number: "04", title: "Assessment Center", text: "Practice, submit work, review feedback, and understand what to improve next.", points: ["Quizzes and question banks", "Assignments and submissions", "Attempt history and feedback", "Topic-level strengths and gaps"] },
-  { number: "05", title: "Learning Insights", text: "Turn learning activity into understandable progress information for each authorized role.", points: ["Course and lesson completion", "Assessment history and trends", "Study goals and reminders", "Actionable revision suggestions"] },
-  { number: "06", title: "Offline Learning", text: "Keep selected resources available when the connection is unreliable, then sync eligible activity later.", points: ["Saved notes and study packs", "Approved downloadable resources", "Offline progress queue", "Visible sync and conflict status"] }
+  { number: "01", title: "Homeschool Academy", text: "A structured learning environment with courses, lessons, learning outcomes, and subject pathways.", points: ["Curriculum and course catalog", "Units, chapters, and lesson pages", "Course enrollment and study plans", "Assignments and learning activities"], href: "/demo?tab=academy" },
+  { number: "02", title: "AI Study Lab", text: "Transform your own learning materials into useful revision tools, with source-aware explanations.", points: ["Study notes and summaries", "Flashcards and revision sets", "Practice questions and mock exams", "Step-by-step AI tutoring"], href: "/demo?tab=study-lab" },
+  { number: "03", title: "Digital Library", text: "Find and organize educational resources with clear ownership, subject tags, and content status.", points: ["Textbooks and reference materials", "Teacher notes and presentations", "Worksheets and past papers", "Search, filters, and saved resources"], href: "/demo?tab=library" },
+  { number: "04", title: "Assessment Center", text: "Practice, submit work, review feedback, and understand what to improve next.", points: ["Quizzes and question banks", "Assignments and submissions", "Attempt history and feedback", "Topic-level strengths and gaps"], href: "/exam-preparation" },
+  { number: "05", title: "Learning Insights", text: "Turn learning activity into understandable progress information for each authorized role.", points: ["Course and lesson completion", "Assessment history and trends", "Study goals and reminders", "Actionable revision suggestions"], href: "/demo?tab=progress" },
+  { number: "06", title: "Offline Learning", text: "Keep selected resources available when the connection is unreliable, then sync eligible activity later.", points: ["Saved notes and study packs", "Approved downloadable resources", "Offline progress queue", "Visible sync and conflict status"], href: "/demo?tab=library" }
 ];
 
 const audiences = [
@@ -47,6 +47,7 @@ export default function HomePage() {
           <a href="#platform">Platform</a>
           <a href="#pathways">Study pathways</a>
           <a href="#roles">Who it serves</a>
+          <a href="/exam-preparation">Exam preparation</a>
           <a href="#trust">Trust & safety</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -79,8 +80,8 @@ export default function HomePage() {
               <div className="window-bottom"><span><b>01</b> / LEARN</span><span><b>02</b> / PRACTICE</span><span><b>03</b> / GROW</span></div>
             </div>
           </div>
-          <div className="floating-chip chip-top"><span className="chip-icon">✳</span><span><b>AI Study Lab</b><small>Study from your materials</small></span></div>
-          <div className="floating-chip chip-bottom"><span className="chip-icon chip-check">↗</span><span><b>Learning insights</b><small>Progress with direction</small></span></div>
+          <a className="floating-chip chip-top" href="/demo?tab=study-lab" aria-label="Open AI Study Lab preview"><span className="chip-icon">✳</span><span><b>AI Study Lab</b><small>Study from your materials</small></span></a>
+          <a className="floating-chip chip-bottom" href="/demo?tab=progress" aria-label="Open learning insights preview"><span className="chip-icon chip-check">↗</span><span><b>Learning insights</b><small>Progress with direction</small></span></a>
           <div className="art-caption">MADE FOR CURIOUS MINDS <span>↗</span></div>
         </div>
         <div className="hero-side-label">ETHIOPIA · LEARNING WITHOUT LIMITS</div>
@@ -105,11 +106,12 @@ export default function HomePage() {
         <div className="section-label"><span>02</span> / THE PLATFORM, IN DETAIL</div>
         <div className="detail-intro"><h2>Six connected parts.<br /><em>One learning journey.</em></h2><p>Each module has a clear purpose. Together, they support learning before class, during study, and while reviewing progress.</p></div>
         <div className="module-grid">
-          {modules.map((item) => <article className="module-card" key={item.number}>
+          {modules.map((item) => <a href={item.href} className="module-card module-card-link" key={item.number} aria-label={"Open " + item.title}>
             <div className="module-top"><span>{item.number} / 06</span><span>ETHIOLEARN ↗</span></div>
             <h3>{item.title}</h3><p>{item.text}</p>
             <ul>{item.points.map(point => <li key={point}>{point}</li>)}</ul>
-          </article>)}
+          <span className="module-card-action">Explore module ↗</span>
+          </a>)}
         </div>
       </section>
 
@@ -124,7 +126,7 @@ export default function HomePage() {
           <h2>A path that<br /><em>makes sense.</em></h2>
           <p>Start with your education pathway, select the subjects or courses you are taking, and bring your learning into one structured space.</p>
           <ul className="feature-points"><li>Academic levels, programs, and course catalogs</li><li>Subjects, units, chapters, and lesson pages</li><li>Learning outcomes and recommended study order</li><li>Assignments, assessments, and teacher resources</li><li>Course progress and saved learning activity</li></ul>
-          <a className="underlined-link" href="#pathways">Explore study pathways <span>↗</span></a>
+          <a className="underlined-link" href="/exam-preparation">Explore national exam preparation <span>↗</span></a>
         </div>
       </section>
 
@@ -134,7 +136,7 @@ export default function HomePage() {
           <h2>Your materials.<br />A clearer <em>way forward.</em></h2>
           <p>Bring your PDFs, class notes, presentations, and learning documents. Build a study set around the material you are actually using.</p>
           <ul className="feature-points"><li>Structured notes and chapter summaries</li><li>Flashcards for definitions and key concepts</li><li>Multiple-choice, short-answer, and revision questions</li><li>Mock exams and personalized revision plans</li><li>Step-by-step explanations with source references where available</li></ul>
-          <a className="underlined-link" href="/demo">Explore the interactive preview <span>↗</span></a>
+          <a className="underlined-link" href="/demo?tab=study-lab">Explore the interactive preview <span>↗</span></a>
         </div>
         <div className="lab-visual">
           <div className="lab-orb orb-one" /><div className="lab-orb orb-two" />
@@ -153,8 +155,9 @@ export default function HomePage() {
         <div className="section-label"><span>05</span> / CHOOSE YOUR LEARNING PATH</div>
         <div className="pathways-head"><h2>One beginning.<br /><em>Many directions.</em></h2><p>Choose the academic pathway that reflects where you are now. Your dashboard and course selections should follow your learning context.</p></div>
         <div className="pathway-cards">
-          {pathways.map((path) => <article className={"path-card " + path.tone} key={path.number}><div className="path-top"><span>{path.number} / 03</span><span>↗</span></div><div className="path-symbol">{path.number === "01" ? "✳" : path.number === "02" ? "◌" : "⌘"}</div><h3>{path.title}</h3><p>{path.note}</p><small className="path-tags">{path.tags}</small><div className="path-line" /></article>)}
+          {pathways.map((path) => <a href={path.href} className={"path-card " + path.tone + " path-card-link"} key={path.number}><div className="path-top"><span>{path.number} / 03</span><span>↗</span></div><div className="path-symbol">{path.number === "01" ? "✳" : path.number === "02" ? "◌" : "⌘"}</div><h3>{path.title}</h3><p>{path.note}</p><small className="path-tags">{path.tags}</small><div className="path-line" /><span className="path-card-action">Explore pathway ↗</span></a>)}
         </div>
+        <div className="exam-banner"><div><span>ETHIOPIAN NATIONAL EXAMINATIONS</span><h3>Prepare for the next big step.</h3><p>Dedicated preparation for Grade 6, Grade 8, Grade 12, and university exit examinations.</p></div><a className="button-solid" href="/exam-preparation">Visit Exam Preparation Center <span>↗</span></a></div>
         <p className="pathway-footnote">Course catalogs, academic structures, and available materials are intended to be configurable by institution and program—not locked to one fixed course list.</p>
       </section>
 
@@ -166,7 +169,7 @@ export default function HomePage() {
             {audiences.map((audience) => <article className="audience-card" id={audience.id} key={audience.id}>
               <span className="audience-index">{audience.title.toUpperCase()}</span><h3>{audience.title}</h3><p>{audience.text}</p>
               <ul>{audience.items.map(item => <li key={item}>{item}</li>)}</ul>
-              <a href="/demo" className="underlined-link">View role preview <span>↗</span></a>
+              <a href={"/demo?role=" + (audience.id === "guardians" ? "parent" : audience.id === "administrators" ? "admin" : audience.id.slice(0,-1))} className="underlined-link">View role preview <span>↗</span></a>
             </article>)}
           </div>
         </div>
@@ -221,7 +224,7 @@ export default function HomePage() {
 
       <footer className="site-footer site-footer-expanded">
         <div className="footer-main"><div><Wordmark footer /><p>A connected learning environment for students, teachers, and learning communities in Ethiopia.</p></div>
-          <div className="footer-column"><b>EXPLORE</b><a href="#platform">Platform</a><a href="#pathways">Study pathways</a><a href="#study-lab">AI Study Lab</a><a href="#faq">FAQ</a></div>
+          <div className="footer-column"><b>EXPLORE</b><a href="#platform">Platform</a><a href="#pathways">Study pathways</a><a href="/demo?tab=study-lab">AI Study Lab</a><a href="/exam-preparation">Exam preparation</a><a href="#faq">FAQ</a></div>
           <div className="footer-column"><b>FOR THE COMMUNITY</b><a href="#students">Students</a><a href="#teachers">Teachers</a><a href="#guardians">Parents & guardians</a><a href="#administrators">Administrators</a></div>
           <div className="footer-column"><b>GET STARTED</b><a href="/demo">Explore demo</a><a href="#getting-started">Student onboarding</a><a href="#trust">Privacy & safety</a></div>
         </div>
