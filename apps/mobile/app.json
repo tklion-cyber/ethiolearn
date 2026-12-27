@@ -13,7 +13,7 @@
     "android": {
       "package": "et.ethiolearn.app",
       "adaptiveIcon": {
-        "backgroundColor": "#102D3D"
+        "backgroundColor": "#101D35"
       }
     }
   }
