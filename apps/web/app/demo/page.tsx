@@ -12,7 +12,7 @@ const copy: Record<Role,{title:string;sub:string;focus:string;tasks:string[]}> =
 };
 const nav: {id:Tab;label:string;icon:string}[] = [{id:"overview",label:"Overview",icon:"⌂"},{id:"academy",label:"Homeschool Academy",icon:"▤"},{id:"study-lab",label:"AI Study Lab",icon:"✳"},{id:"progress",label:"Insights & progress",icon:"↗"},{id:"library",label:"Digital library",icon:"▧"}];
 export default function DemoPage(){
- const [role,setRole]=useState<Role>("student"),[tab,setTab]=useState<Tab>("overview"),[done,setDone]=useState<string[]>([]),[question,setQuestion]=useState(""),[asked,setAsked]=useState(false),[subject,setSubject]=useState("Biology");
+ const [role,setRole]=useState<Role>(()=>{if(typeof window==="undefined")return "student";const r=new URLSearchParams(window.location.search).get("role");return r==="teacher"||r==="parent"||r==="admin"?r:"student"}),[tab,setTab]=useState<Tab>(()=>{if(typeof window==="undefined")return "overview";const t=new URLSearchParams(window.location.search).get("tab");return t==="academy"||t==="study-lab"||t==="progress"||t==="library"?t:"overview"}),[done,setDone]=useState<string[]>([]),[question,setQuestion]=useState(""),[asked,setAsked]=useState(false),[subject,setSubject]=useState("Biology");
  const info=copy[role],percent=Math.round(done.length/info.tasks.length*100);
  const go=(next:Tab)=>{setTab(next);setAsked(false)};
  return <main className="demo-shell">
