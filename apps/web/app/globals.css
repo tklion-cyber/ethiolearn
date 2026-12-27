@@ -197,3 +197,38 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #E9
 @media(max-width:760px){.exam-hero{grid-template-columns:1fr;padding:65px 7% 40px}.exam-hero-art{height:340px}.exam-intro{padding-top:75px;padding-bottom:75px}.exam-path-grid{grid-template-columns:1fr}.exam-steps{grid-template-columns:1fr 1fr}.exam-banner,.exam-bottom-cta{align-items:flex-start;flex-direction:column}.exam-banner{padding:27px}.exam-floating-note{right:0}.exam-page .site-footer{flex-wrap:wrap;gap:15px}}
 @media(max-width:430px){.exam-hero-copy h1{font-size:47px}.exam-hero-art{height:300px}.exam-paper{width:210px;height:270px}.exam-paper>b{font-size:36px}.exam-steps{grid-template-columns:1fr}.exam-path-card{padding:23px}.exam-bottom-cta{padding:22px}}
 @media(prefers-reduced-motion:reduce){.exam-paper{animation:none}.floating-chip,.module-card-link,.path-card-link,.exam-path-card{transition:none}}
+
+
+/* Curriculum outline, study-unit accordions and worked practice */
+.exam-syllabus,.exam-practice{padding-top:80px;padding-bottom:100px}
+.exam-study-path{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;padding:42px 0;border-top:1px solid rgba(16,29,53,.14);scroll-margin-top:35px}
+.exam-study-heading>span{font:8px 'DM Mono';letter-spacing:.12em;color:var(--orange)}
+.exam-study-heading h3{font:650 27px/1.15 Manrope;letter-spacing:-.05em;color:var(--deep);margin:15px 0}
+.exam-study-heading p{font-size:11px;line-height:1.85;color:#747d89;max-width:330px}
+.exam-subject{background:var(--cream);border:1px solid rgba(16,29,53,.09);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.exam-subject>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 19px;cursor:pointer;list-style:none;color:var(--deep);font:600 13px Manrope}
+.exam-subject>summary::-webkit-details-marker,.exam-question>summary::-webkit-details-marker{display:none}
+.exam-subject>summary>span:last-child{font:8px 'DM Mono';color:#9299a3;white-space:nowrap}
+.exam-subject>summary b{font-size:15px;color:var(--orange);margin-left:8px}
+.exam-unit-list{padding:0 19px 14px}
+.exam-unit{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:14px 0;border-top:1px solid rgba(16,29,53,.08);align-items:start}
+.exam-unit>span:first-child{font:8px 'DM Mono';letter-spacing:.08em;color:var(--orange);padding-top:4px}
+.exam-unit h4{font:600 12px Manrope;color:var(--deep);margin:0 0 5px}
+.exam-unit p{font-size:10px;line-height:1.75;color:#737c88;margin:0}
+.exam-unit .unit-status{font:7px 'DM Mono';color:#9a9fa8;letter-spacing:.06em;padding-top:4px}
+.exam-practice-path{margin:35px 0;padding-top:24px;border-top:1px solid rgba(16,29,53,.14)}
+.exam-practice-path>h3{font:650 20px Manrope;color:var(--deep);margin-bottom:16px}
+.exam-question{background:var(--cream);border:1px solid rgba(16,29,53,.09);border-radius:12px;margin:9px 0;overflow:hidden}
+.exam-question>summary{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:18px 20px;cursor:pointer;list-style:none}
+.exam-question>summary>span{grid-column:1/-1;font:8px 'DM Mono';letter-spacing:.1em;color:var(--orange)}
+.exam-question>summary>b{font:600 13px/1.5 Manrope;color:var(--deep)}
+.exam-question>summary>i{font:normal 8px 'DM Mono';color:#969da6;white-space:nowrap;align-self:center}
+.exam-options{padding:0 20px 19px}
+.exam-option{display:flex;align-items:center;gap:11px;padding:10px 12px;margin:6px 0;background:#f0e8dc;border-radius:8px;font-size:10px;color:#465165}
+.exam-option>span{font:8px 'DM Mono';color:#8b929c}
+.exam-option.correct{background:rgba(232,130,56,.13);color:var(--deep);outline:1px solid rgba(232,130,56,.38)}
+.exam-option.correct>b{margin-left:auto;font:8px 'DM Mono';color:#bb672d}
+.exam-options>p{font-size:10px;line-height:1.8;color:#657080;margin:13px 0 0;padding:12px 14px;border-left:2px solid var(--orange);background:rgba(16,29,53,.035)}
+.exam-path-card .exam-subjects a{font-size:9px;padding:8px 10px;border-radius:30px;background:#f0e8dc;color:#354056;text-decoration:none;transition:background .2s,color .2s}
+.exam-path-card .exam-subjects a:hover{background:var(--deep);color:var(--cream)}
+@media(max-width:760px){.exam-study-path{grid-template-columns:1fr;gap:18px}.exam-unit{grid-template-columns:58px 1fr}.exam-unit .unit-status{display:none}.exam-syllabus,.exam-practice{padding-top:60px;padding-bottom:70px}.exam-question>summary{grid-template-columns:1fr}.exam-question>summary>i{grid-column:1}}
