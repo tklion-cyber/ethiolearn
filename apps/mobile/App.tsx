@@ -131,7 +131,7 @@ export default function App() {
   return <SafeAreaView style={styles.safe}><StatusBar barStyle="dark-content" backgroundColor="#F4EBDD"/><Header/><ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <View style={styles.accountBar}><Text style={styles.roleLabel}>{email}</Text><Pressable onPress={()=>{setStage("role");setTab("Home");}}><Text style={styles.editProfile}>SIGN OUT / RESET</Text></Pressable></View>
     {role==="Student"&&<View style={styles.profileSummary}><Text style={styles.profileTitle}>{pathway} · {field}</Text><Text style={styles.muted}>{pathway==="High School Preparatory"?grade:year+" · "+semester}  /  {selectedCourses.join(", ")}</Text></View>}
-    {tab==="Home"?renderHome():tab==="Academy"?(role==="Teacher"?renderStudyLab():renderAcademy()):tab==="Study Lab"?renderStudyLab():tab==="Library"?renderLibrary():renderProgress()}
+    {tab==="Home"?renderHome():tab==="Academy"?(role==="Teacher"?renderStudyLab():renderAcademy()):tab==="Study Lab"?renderStudyLab():tab==="Exam Center"?renderAssessment():tab==="Library"?renderLibrary():renderProgress()}
   </ScrollView><View style={styles.tabBar}>{tabs.map(t=><Pressable key={t.label} onPress={()=>setTab(t.label)} style={styles.tabItem}><Text style={[styles.tabGlyph,tab===t.label&&styles.tabActive]}>{t.glyph}</Text><Text style={[styles.tabText,tab===t.label&&styles.tabTextActive]}>{t.label}</Text></Pressable>)}</View></SafeAreaView>;
 }
 
